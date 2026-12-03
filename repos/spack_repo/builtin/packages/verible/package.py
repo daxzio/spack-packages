@@ -38,6 +38,11 @@ class Verible(Package):
     version("master", branch="master")
 
     version(
+        "0.0.4306",
+        sha256="107fc6f976b59c17f420143c8d3966ca69ec3089222e20746620f3725f129fc2",
+        url="https://github.com/chipsalliance/verible/archive/refs/tags/v0.0-4306-g230db676.tar.gz",
+    )
+    version(
         "0.0.4080",
         sha256="7cb087fdf7b92c8a4eaa1c55a4d055d7e9143ff12c2ec7fb05d3554506d39e21",
         url="https://github.com/chipsalliance/verible/archive/refs/tags/v0.0-4080-ga0a8d8eb.tar.gz",
