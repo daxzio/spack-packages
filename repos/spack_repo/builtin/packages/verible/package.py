@@ -150,6 +150,13 @@ class Verible(Package):
     depends_on("bison", type="build")
     depends_on("bazel", type="build")
 
+    # Bazel 8 made the ``toolchains`` attribute of ``genrule`` non-configurable.
+    # Verible only stopped passing a ``select()`` to it in upstream commit
+    # 4e8d2450fdc6bfb3b730c3554fbae0bf7d2d5bd5, which is not part of any
+    # version in this recipe. Building with Bazel 8+ otherwise fails at
+    # analysis time with: attribute "toolchains" is not configurable
+    depends_on("bazel@:7", when="@:0.0.4080")
+
     conflicts("%gcc@:8", msg="Only works with gcc9 and above")
 
     @when("@:0.0.3841")
